@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Drive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="screen splash">
+        <h1>Safe Drive</h1>
+        <p>Stay Safe While Driving</p>
+    </div>
+
+    <!-- PIN Screen -->
+    <div id="pinScreen" class="screen hidden">
+        <h2>Enter PIN</h2>
+        <input type="password" id="pinInput" placeholder="Enter PIN">
+        <p class="hint">Default PIN: 0000</p>
+        <button onclick="checkPIN()">Unlock</button>
+        <p id="pinError" class="error"></p>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen hidden">
+        <h1>Safe Drive</h1>
+
+        <p class="label">CURRENT SPEED</p>
+        <h2 id="speedValue">0 km/h</h2>
+
+        <p class="label">SET SPEED LIMIT</p>
+        <input type="number" id="speedLimit" placeholder="Enter limit (km/h)">
+        <button onclick="setLimit()">Save Limit</button>
+
+        <button class="warnBtn hidden" id="speedWarn">⚠ Speed Limit Exceeded!</button>
+
+        <button onclick="openSettings()">Change PIN</button>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settingsScreen" class="screen hidden">
+        <h2>Change PIN</h2>
+        <input type="password" id="oldPin" placeholder="Old PIN">
+        <input type="password" id="newPin" placeholder="New PIN">
+        <button onclick="changePIN()">Save</button>
+        <button onclick="goHome()">Back</button>
+        <p id="pinMsg"></p>
+    </div>
+
+    <!-- Call Warning -->
+    <div id="callWarning" class="callOverlay hidden">
+        <h1>⚠ CALL DETECTED</h1>
+        <p>Do not use your phone while driving!</p>
+    </div>
+
+<script src="script.js"></script>
+<script src="call.js"></script>
+
+</body>
+</html>
